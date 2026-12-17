@@ -1,0 +1,176 @@
+/* Fuentes embebidas: Outfit, Fraunces y JetBrains Mono, bajo SIL Open Font License 1.1; los textos de las licencias están en overlay/fonts/. */
+/* Las medidas del panel se multiplican por --u (1 = panel de referencia de 640 px).
+   main.js la recalcula en cada cambio de tamaño. El HUD es la excepción: es una
+   lectura de depuración y va en px fijos para leerse igual a cualquier escala. */
+:root {
+  --u: 1;
+  --bg: #0e0c12;
+  --fg: #f4f0e8;
+  --dim: #7d7887;
+  --accent: #ffb648;
+  --font: "Outfit";
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+body {
+  color: var(--fg);
+  font-family: var(--font), system-ui, sans-serif;
+  transition: background-color 0.4s;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Ronda 2, minor B: transform (no top/height) para que el corrimiento con imagen
+     sea puramente compositado — no le cuesta nada al presupuesto de 60 fps del render
+     de la constelación (verificado con el HUD, ver captura del reporte). */
+  transition: transform 400ms;
+  transform-origin: 50% 40%;
+  will-change: transform;
+}
+
+/* Ronda 2, minor B: con imagen en pantalla, la constelación se corre para abajo — si
+   no, la imagen (que está por encima en el orden del documento, ver #imagen abajo) la
+   tapa a la mitad. La corrida dura lo mismo que el fundido de #imagen (400ms) para que
+   entren y salgan juntas. */
+html.con-imagen #sky {
+  transform: translateY(14vh) scale(0.6);
+}
+
+/* Capa de imagen (Task 9; reposicionada en Important 3, ronda 1): la imagen que el
+   operador aprobó en /estudio, sondeada por HTTP (imagen.js). Capa propia, fixed sobre
+   TODO el viewport — ya NO vive dentro de #panel: #panel no tiene alto propio (su
+   `top: 70%` no le da una caja con dimensiones), así que un `position: absolute`
+   adentro calculaba mal el `inset` y la imagen salía pegada al 71% de alto, tapando el
+   nombre y cortada por el borde de la pantalla. Ocupa el tercio superior — termina
+   bastante antes de que el panel de nombre empiece (top: 70% ahí abajo) — así que
+   nunca se superponen.
+   Ronda 2, minor C: sin `object-fit` ni un `width` fijo — `width: auto` más
+   `max-width`/`max-height` hacen que el elemento se dimensione con el aspecto REAL de
+   la imagen (nunca la estira ni le agrega una caja vacía alrededor), así el borde/la
+   sombra de abajo abrazan los píxeles que se ven, no una caja de 84% de ancho fijo
+   con una imagen vertical angosta perdida en el medio. `left: 50% + translateX(-50%)`
+   la centra sin depender de su ancho (que ahora varía con cada imagen). */
+#imagen {
+  position: fixed;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: 84%;
+  max-height: 58vh;
+  border-radius: 18px;
+  opacity: 0;
+  transition: opacity 400ms;
+}
+
+#imagen.visible { opacity: 1; }
+
+/* noche y señal (glow: true en themes.js): resplandor suave del color de acento,
+   coherente con el brillo de la constelación de fondo. papel (nameStyle: italic,
+   glow: false) es el tema plano: un borde fino del tono apagado en vez de sombra. */
+:root:not([data-name-style="italic"]) #imagen {
+  box-shadow: 0 calc(var(--u) * 6px) calc(var(--u) * 30px) var(--accent);
+}
+
+:root[data-name-style="italic"] #imagen {
+  border: calc(var(--u) * 2px) solid var(--dim);
+}
+
+#panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#name {
+  font-size: calc(var(--u) * 34px);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  line-height: 1;
+}
+
+:root[data-name-style="italic"] #name {
+  font-size: calc(var(--u) * 58px);
+  letter-spacing: 0.01em;
+  margin-right: 0;
+}
+
+:root[data-name-style="tally"] #name {
+  font-size: calc(var(--u) * 30px);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+}
+
+:root[data-name-style="tally"] #name::before {
+  content: "●";
+  color: var(--accent);
+  letter-spacing: 0;
+  margin-right: 0.5em;
+}
+
+#label {
+  margin-top: calc(var(--u) * 18px);
+  font-size: calc(var(--u) * 19px);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+  transition: color 0.25s;
+}
+
+:root[data-state="ready"] #label,
+:root[data-state="speaking"] #label {
+  color: var(--accent);
+}
+
+#sub {
+  margin-top: calc(var(--u) * 30px);
+  min-height: calc(var(--u) * 100px);
+  font-size: calc(var(--u) * 33px);
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 1;
+}
+
+#sub.fading {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+#sub .line { white-space: nowrap; }
+#sub .said { color: var(--fg); }
+#sub .current { color: var(--accent); }
+
+/* REGLA DE AIRE, NO TOCAR: el texto completo de la frase está en el DOM desde que
+   llega `speak`, para que las líneas no bailen mientras se van diciendo. Esta regla
+   es lo único que impide que una palabra todavía no dicha salga al aire. Sacarla o
+   cambiarla por `opacity` (que sigue siendo visible) rompe el criterio de aire 3. */
+#sub .pending { visibility: hidden; }
+
+#hud {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  padding: 6px 8px;
+  font: 12px/1 ui-monospace, Menlo, monospace;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+}

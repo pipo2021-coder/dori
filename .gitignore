@@ -1,0 +1,9 @@
+.env
+.superpowers/
+._*
+.DS_Store
+*.db
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+deploy/.env

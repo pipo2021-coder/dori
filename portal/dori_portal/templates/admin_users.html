@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set active = "usuarios" %}
+{% block title %}Usuarios · DORI{% endblock %}
+{% block heading %}Usuarios{% endblock %}
+{% block lead %}<p class="lead">Quién puede ver el overlay y quién administra el portal.</p>{% endblock %}
+{% block main %}
+<section class="section line">
+  <form method="post" action="/admin/usuarios" class="card row">
+    <input type="hidden" name="csrf" value="{{ auth.session['csrf_token'] }}">
+    <label class="field"><span>Correo</span><input type="email" name="email" placeholder="correo del usuario nuevo" required></label>
+    <label class="field"><span>Rol</span><select name="role">{% for role in roles | reverse %}<option value="{{ role }}">{{ role_labels[role] }}</option>{% endfor %}</select></label>
+    <button class="btn-fill">Crear usuario</button>
+  </form>
+  <div class="card table-card">
+  <table>
+    <thead><tr><th>Correo</th><th>Rol</th><th>Estado</th><th>2FA</th><th>Último ingreso</th><th>Acciones</th></tr></thead>
+    <tbody>
+    {% for user in users %}
+    <tr class="{{ 'off' if not user['active'] }}">
+      <td>{{ user["email"] }}</td>
+      <td><span class="chip{{ ' line' if user['role'] != 'admin' }}">{{ role_labels[user["role"]] }}</span></td>
+      <td><span class="chip {{ 'line' if user['active'] else 'dim' }}">{{ "Activo" if user["active"] else "Desactivado" }}</span></td>
+      <td><span class="chip {{ 'line' if user['totp_enabled'] else 'dim' }}">{{ "Sí" if user["totp_enabled"] else "No" }}</span></td>
+      <td>{{ user["last_login_at"] | epoch }}</td>
+      <td>
+        <div class="actions">
+        {% set base = "/admin/usuarios/" ~ user["id"] %}
+        <form method="post" action="{{ base }}/rol" class="inline">
+          <input type="hidden" name="csrf" value="{{ auth.session['csrf_token'] }}">
+          <input type="hidden" name="role" value="{{ 'viewer' if user['role'] == 'admin' else 'admin' }}">
+          <button>{{ "Pasar a espectador" if user["role"] == "admin" else "Hacer administrador" }}</button>
+        </form>
+        {% for action, label in [("desactivar" if user["active"] else "activar", "Desactivar" if user["active"] else "Activar"), ("reset-clave", "Resetear clave"), ("reset-2fa", "Resetear 2FA"), ("cerrar-sesiones", "Cerrar sesiones")] %}
+        <form method="post" action="{{ base }}/{{ action }}" class="inline">
+          <input type="hidden" name="csrf" value="{{ auth.session['csrf_token'] }}">
+          <button{% if action == "desactivar" %} class="danger"{% endif %}>{{ label }}</button>
+        </form>
+        {% endfor %}
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

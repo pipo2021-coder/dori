@@ -1,0 +1,9 @@
+{
+  "name": "dori-overlay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "build": "python3 build.py"
+  }
+}

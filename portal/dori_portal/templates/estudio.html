@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% set active = "estudio" %}
+{% block title %}Estudio · DORI{% endblock %}
+{% block status %}Estudio{% endblock %}
+{#- La escena: /estudio deja de ser una página del portal y pasa a ser una pantalla de
+    operación. `body.escena` esconde cabecera, hero y pie (portal.css) y el overlay ocupa
+    todo el viewport; los controles viven en una barra abajo y el detalle en un cajón a la
+    derecha. El hero de base.html se anula acá: su contenido (estado y avisos) se mudó a la
+    barra y a la tira de avisos. -#}
+{% block body_class %}escena{% endblock %}
+{% block hero_section %}{% endblock %}
+{% block main %}
+<div class="escena-root" id="estudio"
+  data-configured="{{ 'si' if configured else 'no' }}"
+  data-csrf="{{ auth.session['csrf_token'] }}"
+  data-program-id="{{ program.id if program else '' }}"
+  data-calls-url="{{ calls_url or '' }}"
+  data-model="{{ model or '' }}"
+  data-wake-variants="{{ wake.variants | join(',') if wake else '' }}"
+  {#- I2: el navegador repite estos dos en cada session.update para no perder la
+      transcripción de entrada ni la voz si el servidor reemplaza el bloque audio. #}
+  data-transcribe-model="{{ transcribe_model or '' }}"
+  data-voice="{{ voice or '' }}"
+  {% if budgets %}data-budget-first-audio="{{ budgets.first_audio_ms }}" data-budget-cut="{{ budgets.cut_ms }}" data-response-max-s="{{ budgets.response_max_s }}" data-turn-timeout-s="{{ budgets.turn_timeout_s }}" data-max-words="{{ budgets.max_words }}" data-tool-timeout-search="{{ budgets.tool_timeout_search_s }}" data-tool-timeout-weather="{{ budgets.tool_timeout_weather_s }}" data-tool-timeout-image="{{ budgets.tool_timeout_image_s }}" data-tool-watchdog-margin-s="{{ budgets.tool_watchdog_margin_s }}" data-reconnect-max="{{ budgets.reconnect_max }}" data-tool-max-per-response="{{ budgets.tool_max_per_response }}" data-cost-max-program-usd="{{ budgets.cost_max_program_usd }}" data-cost-listen-min-usd="{{ budgets.cost_listen_min_usd }}" data-cost-response-usd="{{ budgets.cost_response_usd }}" data-cost-search-usd="{{ budgets.cost_search_usd }}" data-cost-image-usd="{{ budgets.cost_image_usd }}" data-conversation-timeout-s="{{ budgets.conversation_timeout_s }}" data-image-screen-s="{{ budgets.image_screen_s }}" data-subtitles-cps="{{ budgets.subtitles_cps }}" data-cost-audio-min-usd="{{ budgets.cost_audio_min_usd }}"{% endif %}>
+  <h1 class="solo-lectores">Estudio de DORI</h1>
+  <!-- La constelación, a pantalla completa y detrás de todo: el mismo documento que va
+       como browser source en OBS, así que lo que el operador ve es lo que sale al aire
+       (imágenes de herramienta incluidas). -->
+  <iframe id="overlay" class="escena-lienzo" title="Overlay de DORI" src="/overlay?tema={{ (program.theme if program else themes[0]) }}&amp;poll=0"></iframe>
+  <!-- La voz de DORI vive fuera del cajón a propósito: cerrar el panel no puede quedar
+       ni cerca de afectar al audio que está saliendo al aire. -->
+  <audio id="voz" autoplay muted></audio>
+  <!-- Los dos avisos, como tira flotante sobre la barra: #aviso es el mensaje corriente
+       y #aviso-bloqueante el rojo que nunca se pisa con el otro. Vacíos no ocupan lugar
+       (:empty en portal.css). -->
+  <div class="escena-avisos">
+    <p class="aviso" id="aviso" role="alert">{% if configured %}DORI escucha todo el programa. Para que hable, abre la conversación con Hablar; Silenciar la corta.{% else %}{{ not_configured }}{% endif %}</p>
+    <p class="aviso aviso-bloqueante" id="aviso-bloqueante" role="alert"></p>
+  </div>
+  <div class="scene-bar">
+    <div class="bar-group bar-left">
+      <!-- SSR ya arranca en el estado correcto (spec §3: Retomar si `program` viene
+           activo en el contexto, si no Iniciar) — evita el parpadeo de ver el botón
+           equivocado antes de que corra el módulo; draw() (estudio.js) confirma lo
+           mismo apenas arranca y manda en cualquier cambio posterior. -->
+      <button id="iniciar" class="btn-fill" type="button" {% if not configured %}disabled{% endif %} {% if program %}hidden{% endif %}>Iniciar</button>
+      <button id="retomar" class="btn-fill" type="button" {% if not configured %}disabled{% endif %} {% if not program %}hidden{% endif %}>Retomar</button>
+      <!-- Ronda 2 (Important 7): Detener también tiene que verse con un programa
+           activo esperando Retomar (no hace falta reconectar audio para poder
+           matarlo) — el HTML arranca visible salvo cuando de verdad no hay nada que
+           detener; draw() (estudio.js) lo confirma en cada cambio de estado. -->
+      <button id="detener" type="button" {% if not program %}hidden{% endif %}>Detener</button>
+      <label class="bar-field theme-field"><span>Tema</span>
+        <select id="tema">
+          {% for t in themes %}<option value="{{ t }}" {% if (program.theme if program else themes[0]) == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="bar-group bar-center">
+      <!-- Conversación por botón (spec §4): Hablar abre la conversación y, ya abierta,
+           el mismo botón dice "Terminar" y la cierra. Arranca deshabilitado: sin
+           programa en curso no hay sesión a la que meterle el micrófono; estudio.js lo
+           habilita en "escuchando". -->
+      <button id="hablar" class="big-hablar" type="button" disabled>Hablar</button>
+      <!-- I2 (etapa 1, sigue vigente): nunca lleva el atributo disabled — Silenciar es
+           el kill switch, siempre disponible (spec §4/§5). -->
+      <button id="silenciar" class="danger big-silenciar" type="button">Silenciar <kbd>Esc</kbd></button>
+    </div>
+    <div class="bar-group bar-right">
+      <div class="bar-medidas">
+        <div class="bar-chips">
+          <span class="chip line" id="estado">En espera</span>
+          <span class="chip line" id="turnos">Turnos: 0</span>
+        </div>
+        <!-- Sin clase de chip: el texto que pone resetLatencias() es largo (tiempo del
+             turno + presupuesto de corte) y se lee en dos renglones chicos. -->
+        <span id="latencias">Fin de la frase → primer audio: —</span>
+      </div>
+      <div class="bar-acciones">
+        <button id="panel-toggle" class="btn-sm" type="button" aria-controls="panel-lateral" aria-expanded="false">Panel</button>
+        <button id="pantalla-completa" class="btn-sm" type="button" aria-pressed="false">Pantalla completa</button>
+      </div>
+    </div>
+  </div>
+  <!-- El cajón: todo lo que antes vivía apilado en vertical. Arranca siempre oculto;
+       se abre a mano con el botón Panel (2026-09-24). -->
+  <aside id="panel-lateral" class="scene-drawer" hidden aria-label="Detalle del programa">
+    <!-- Sin panel de transcripción ni "Le dijeron" (2026-09-23): el transcriptor se
+         equivoca seguido y en pantalla solo confundía. El texto se sigue registrando
+         (regla 6) y le sigue llegando a DORI como memoria del programa. -->
+    <div class="panel">
+      <div class="head"><h3>DORI dice</h3><span class="chip line" id="palabras">0 palabras</span></div>
+      <p id="respuesta" class="subtitulos" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <div class="head"><h3>Herramientas</h3><span class="chip line" id="pantalla">Pantalla limpia</span></div>
+      <p id="herramienta" class="small"></p>
+      <div id="imagen-panel" hidden>
+        <img id="miniatura" class="thumb" alt="">
+        <div class="actions">
+          <button id="quitar" type="button">Quitar de pantalla</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="head"><h3>Audio</h3><button id="activar-audio" class="btn-sm" type="button">Activar audio</button></div>
+      <label class="field"><span>Entrada (mix-minus de la consola)</span><select id="entrada"><option value="" disabled selected>Activar audio para ver los dispositivos</option></select></label>
+      <label class="field"><span>Salida (canal dedicado)</span><select id="salida"><option value="" disabled selected>Activar audio para ver los dispositivos</option></select></label>
+      <div class="meter" title="Entrada (micrófono)"><span id="nivel"></span></div>
+      <div class="meter meter-out" title="Salida (voz de DORI)"><span id="nivel-salida"></span></div>
+      <button id="probar" class="btn-sm" type="button">Probar salida</button>
+    </div>
+    <div class="panel">
+      <div class="head"><h3>Reglas de aire</h3></div>
+      <ul class="rules">{% for rule in rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+    </div>
+  </aside>
+</div>
+<script type="module" src="/static/estudio/estudio.js"></script>
+{% endblock %}

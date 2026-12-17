@@ -1,0 +1,39 @@
+{
+  "id": "resp_x",
+  "output": [
+    { "type": "web_search_call", "status": "completed" },
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "El Gobierno anunció hoy un nuevo plan de transporte para La Paz, según La Razón. Página Siete informa que el alcalde pidió más presupuesto.",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.la-razon.com/x",
+              "title": "La Razón — Plan de transporte",
+              "start_index": 0,
+              "end_index": 80
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.paginasiete.bo/y",
+              "title": "Página Siete — Presupuesto",
+              "start_index": 81,
+              "end_index": 140
+            },
+            {
+              "type": "url_citation",
+              "url": "https://www.la-razon.com/x",
+              "title": "La Razón — Plan de transporte",
+              "start_index": 0,
+              "end_index": 80
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

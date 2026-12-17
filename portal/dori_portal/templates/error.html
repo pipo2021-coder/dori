@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Error · DORI{% endblock %}
+{% block heading %}<span class="big-status">{{ status }}</span>{% endblock %}
+{% block lead %}<p class="lead">{% if status == 403 %}No tienes permiso para ver esto.{% elif status == 404 %}Esa página no existe.{% else %}Algo salió mal. Vuelve a intentarlo.{% endif %}</p>{% endblock %}
+{% block main %}
+<section class="section line">
+  <p><a class="btn" href="/">Volver al inicio</a></p>
+</section>
+{% endblock %}

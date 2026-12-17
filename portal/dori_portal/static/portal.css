@@ -1,0 +1,340 @@
+/* Portal de DORI. Línea gráfica tomada del tema de referencia que eligió dirección
+   ("Trigger", de Artem Semkin): fondo casi negro, titulares gigantes condensados en
+   mayúsculas y crema, monoespaciada para todo lo demás, chips en crema, píldoras con
+   borde fino y tarjetas oscuras con campos subrayados. Los valores (colores, tamaños,
+   radios, espaciados) están medidos sobre la referencia, no estimados. La tipografía
+   de titulares de la demo es comercial; el tema trae como alternativa una condensada
+   libre, y acá va Anton (OFL), que es la más parecida. Sin JavaScript y sin estilos en
+   línea: la CSP del portal no los permite. */
+
+@font-face { font-family: Anton; font-weight: 400; font-display: swap; src: url(fonts/anton-latin.woff2) format("woff2"); }
+@font-face { font-family: "Roboto Mono"; font-weight: 100 700; font-display: swap; src: url(fonts/roboto-mono-latin.woff2) format("woff2"); }
+
+:root {
+  --bg: #0c0c0e;
+  --card: #151517;
+  --text: #cccccc;
+  --muted: #808080;
+  --cream: #f1e9db;
+  --white: #ffffff;
+  --line: rgba(217, 217, 217, 0.2);
+  --line-soft: rgba(128, 128, 128, 0.3);
+  --green: #2ecc71;
+  --danger: #ff5c5c;
+  --display: Anton, Impact, "Arial Narrow", sans-serif;
+  --mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+  --radius: 24px;
+  --gutter: clamp(20px, 4.7vw, 68px);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); font: 400 16px/24px var(--mono); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { color: var(--white); text-decoration: none; transition: color 0.3s, border-color 0.3s, background-color 0.3s, opacity 0.3s; }
+a:hover { color: var(--cream); }
+p { margin: 0 0 16px; }
+code { font: 700 1em/1.4 var(--mono); }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+
+/* Titulares: condensados, mayúsculas, apretados, en crema. */
+h1, h2, h3, .display { font-family: var(--display); font-weight: 400; text-transform: uppercase; color: var(--cream); margin: 0; line-height: 0.85; letter-spacing: 0.005em; }
+h1 { font-size: clamp(68px, 17vw, 248px); }
+h2 { font-size: clamp(44px, 11.6vw, 168px); color: #e0dfdc; }
+h3 { font-size: clamp(28px, 4vw, 56px); }
+.label { font: 700 12px/12px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; }
+.small { font-size: 14px; line-height: 22px; color: var(--muted); }
+.wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+
+/* ---- cabecera ---------------------------------------------------------------------- */
+.navbar { display: flex; align-items: center; gap: 24px; padding: 36px var(--gutter) 0; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--white); }
+.brand img { width: 40px; height: 40px; display: block; }
+.brand b { display: block; font-weight: 400; font-size: 15px; line-height: 20px; }
+.brand small { display: block; font: 700 11px/14px var(--mono); letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+.status { display: inline-flex; align-items: center; gap: 8px; margin-left: 24px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; color: var(--white); white-space: nowrap; }
+.status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+.navbar nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.navbar nav a { color: var(--text); }
+.navbar nav a:hover { color: var(--white); }
+.navbar nav a.active { color: var(--white); border-bottom: 1px solid var(--white); padding-bottom: 2px; }
+.navbar form { display: flex; align-items: center; gap: 16px; margin: 0; }
+.navbar .who { color: var(--muted); font-size: 14px; max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- botones ----------------------------------------------------------------------- */
+.btn, button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font: 700 15px/15px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); background: transparent; border: 2px solid var(--line); border-radius: 999px; padding: 19px 26px; cursor: pointer; transition: color 0.3s, border-color 0.3s, background-color 0.3s; }
+.btn:hover, button:hover { color: var(--cream); border-color: var(--white); }
+.btn-fill { background: var(--cream); color: var(--bg); border-color: var(--cream); }
+.btn-fill:hover { background: var(--white); color: var(--bg); border-color: var(--white); }
+.btn-block { width: 100%; }
+.btn-sm, .actions button { font-size: 12px; letter-spacing: 1.2px; padding: 10px 14px; border-width: 1px; }
+.actions button.danger { color: var(--danger); }
+.actions button.danger:hover { border-color: var(--danger); }
+.navbar button { padding: 10px 18px; font-size: 12px; letter-spacing: 1.2px; }
+.circle { width: 139px; height: 139px; border: 2px solid var(--white); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 700 15px/15px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); }
+.circle:hover { background: var(--white); color: var(--bg); }
+
+/* ---- chips ------------------------------------------------------------------------- */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.chip { display: inline-block; font: 700 12px/12px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--bg); background: var(--cream); border: 1px solid transparent; border-radius: 999px; padding: 9px 13px; white-space: nowrap; }
+.chip.line { background: transparent; color: var(--text); border-color: var(--line); }
+.chip.dim { background: transparent; color: var(--muted); border-color: var(--line-soft); }
+
+/* ---- hero -------------------------------------------------------------------------- */
+.hero { position: relative; overflow: hidden; padding: 90px var(--gutter) 60px; min-height: calc(100vh - 100px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.hero .art { position: absolute; top: 0; right: 0; bottom: 0; width: 54%; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
+/* hero-noche.png es la captura del overlay recortada: solo la constelación, sin rótulo. */
+.hero .art img { width: 100%; height: 100%; object-fit: contain; object-position: center 28%; display: block; opacity: 0.8; }
+.hero .title { position: relative; z-index: 1; }
+.hero .title .indent { display: block; padding-left: 21vw; }
+.hero .meta { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: end; padding-right: 160px; }
+.hero .meta p { margin: 0; color: var(--text); }
+.hero .meta .circle { position: absolute; right: 0; bottom: 0; }
+.hero.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 48px; justify-content: normal; }
+.hero.split .title { align-self: end; }
+.hero.split h1 { font-size: clamp(60px, 10.5vw, 176px); }
+.hero.split .indent { padding-left: 9vw; }
+.hero.split .lead { max-width: 30em; margin: 34px 0 0; color: var(--text); }
+.hero.head { min-height: 0; padding: 70px var(--gutter) 40px; gap: 24px; }
+.hero.head h1 { font-size: clamp(56px, 12vw, 168px); }
+.hero.head .lead { max-width: 44em; margin: 0; }
+/* I4/minor: aviso bloqueante — turno sin registrar, presupuestos ausentes. En rojo,
+   nunca se pisa con #aviso (mensajes normales); vacío no ocupa lugar. */
+.aviso-bloqueante { color: var(--danger); font-weight: 700; }
+.aviso-bloqueante:empty { display: none; margin: 0; }
+
+/* ---- tarjeta de formulario (ingreso, cuenta, alta) --------------------------------- */
+.panel { position: relative; z-index: 1; background: var(--card); border-radius: var(--radius); padding: 40px 40px 36px; width: 100%; max-width: 498px; display: grid; gap: 22px; }
+.panel h3 { font-size: 40px; }
+.panel .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.field { display: grid; gap: 0; }
+.field span { font: 700 12px/12px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+input, select { width: 100%; min-width: 0; font: 400 16px/24px var(--mono); color: var(--white); background: transparent; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; padding: 14px 0 8px; transition: border-color 0.3s; appearance: none; }
+select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 12px) 60%, calc(100% - 6px) 60%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 28px; }
+select option { background: var(--card); color: var(--white); }
+input::placeholder { color: var(--muted); }
+input:focus, select:focus { outline: 0; border-bottom-color: var(--cream); }
+input:-webkit-autofill { -webkit-text-fill-color: var(--white); -webkit-box-shadow: 0 0 0 1000px var(--card) inset; }
+form.inline { display: inline; }
+.panel button, .panel .btn { margin-top: 6px; }
+
+.error, .notice { border-radius: 999px; padding: 14px 22px; margin: 0 0 24px; font-size: 14px; line-height: 20px; }
+.error { border: 1px solid var(--danger); color: var(--danger); }
+.notice { border: 1px solid var(--line); color: var(--text); }
+.notice strong, .error strong { color: var(--white); }
+.alerts { padding: 30px var(--gutter) 0; }
+.alerts:empty { display: none; }
+.alerts .error { margin: 0; }
+.hint { color: var(--muted); font-size: 14px; line-height: 22px; }
+
+/* ---- secciones --------------------------------------------------------------------- */
+.section { padding: 80px var(--gutter) 100px; }
+.section.line { border-top: 1px solid var(--line); }
+.marquee { overflow: hidden; white-space: nowrap; margin: 0 calc(-1 * var(--gutter)) 60px; padding: 0 var(--gutter); }
+.marquee h2 { display: inline-block; }
+.marquee .star { display: inline-block; color: var(--cream); font-size: 0.35em; vertical-align: middle; margin: 0 0.5em; }
+.narrow { max-width: 560px; }
+.center { text-align: center; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+
+/* Tarjetas de proyecto: captura del overlay, chips arriba, título abajo, flecha. */
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; list-style: none; margin: 0; padding: 0; }
+.work { position: relative; display: block; border-radius: var(--radius); overflow: hidden; background: var(--card); aspect-ratio: 4 / 3; }
+.work img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; transition: transform 0.6s; }
+/* Sombra al pie de la tarjeta: el título en crema tiene que leerse también sobre el tema Papel. */
+.work::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 12, 14, 0.8), rgba(12, 12, 14, 0) 45%); pointer-events: none; }
+.work h3, .work .arrow, .work .chips { z-index: 1; }
+.work:hover img { transform: scale(1.03); }
+.work .chips { position: absolute; top: 20px; left: 20px; }
+.work h3 { position: absolute; left: 20px; bottom: 20px; right: 80px; font-size: clamp(30px, 3.6vw, 52px); color: var(--cream); text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6); }
+.work .arrow { position: absolute; right: 20px; bottom: 22px; font-size: 26px; color: var(--cream); }
+.work.solid { background: linear-gradient(160deg, #1b1b1e, var(--card)); }
+.work.solid img { opacity: 0.35; }
+
+.keys { display: flex; flex-wrap: wrap; gap: 12px 28px; list-style: none; margin: 0; padding: 0; }
+.keys li { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+kbd { font: 700 12px/12px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--bg); background: var(--cream); border-radius: 999px; padding: 9px 13px; }
+
+/* ---- tablas ------------------------------------------------------------------------ */
+.card { background: var(--card); border-radius: var(--radius); padding: 40px; display: grid; gap: 22px; }
+.card.row { grid-template-columns: 2fr 1fr auto; align-items: end; margin-bottom: 32px; }
+.table-card { padding: 8px 0; overflow-x: auto; display: block; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+th, td { text-align: left; padding: 16px 24px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+th { font: 700 12px/12px var(--mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td { color: var(--text); }
+td:first-child { color: var(--white); }
+tr.off td { color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 24px; color: var(--muted); margin: 40px 0 0; font-size: 14px; }
+
+/* ---- 2FA y secretos ----------------------------------------------------------------- */
+.steps { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+.steps li { counter-increment: paso; display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; border-top: 1px solid var(--line); padding: 22px 0; }
+.steps li::before { content: "0" counter(paso); font-family: var(--display); font-size: 44px; line-height: 0.85; color: var(--cream); }
+.steps code { color: var(--white); overflow-wrap: anywhere; }
+/* El QR va sobre blanco: con fondo oscuro no lo lee la cámara. */
+.qr { background: #fff; border-radius: var(--radius); padding: 18px; width: fit-content; max-width: 100%; margin: 0 0 24px; }
+.qr svg { display: block; max-width: 100%; }
+.secret { margin: 28px 0; }
+.secret code { display: inline-block; font-size: 24px; line-height: 1; letter-spacing: 0.1em; color: var(--bg); background: var(--cream); border-radius: 999px; padding: 19px 26px; overflow-wrap: anywhere; }
+.codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0 0 24px; padding: 0; }
+.codes li { border: 1px solid var(--line); border-radius: 999px; padding: 14px 12px; text-align: center; }
+.codes code { font-size: 14px; letter-spacing: 0.06em; color: var(--white); }
+.big-status { font-size: clamp(120px, 30vw, 380px); }
+
+/* ---- pie --------------------------------------------------------------------------- */
+.footer { padding: 40px var(--gutter) 34px; border-top: 1px solid var(--line); }
+.footer .cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.footer .cta .small { flex: 1; }
+.footer .cta .btn { font-size: 20px; letter-spacing: 0; text-transform: none; }
+.footer .display { display: block; font-size: clamp(70px, 17.6vw, 250px); margin-bottom: 20px; }
+.footer .bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--text); }
+
+@media (max-width: 900px) {
+  .hero.split, .two { grid-template-columns: minmax(0, 1fr); }
+  .hero .art { width: 100%; opacity: 0.35; -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
+  .hero .meta { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
+  .hero .meta .circle { position: static; }
+  .card.row { grid-template-columns: minmax(0, 1fr); }
+  .works { grid-template-columns: minmax(0, 1fr); }
+  .navbar { flex-wrap: wrap; gap: 16px; }
+  .navbar nav { margin-left: 0; width: 100%; }
+  .status { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .hero { padding-top: 50px; }
+  .hero .title .indent { padding-left: 10vw; }
+  .panel { padding: 30px 24px; }
+  .codes { grid-template-columns: minmax(0, 1fr); }
+  .footer .cta .btn { font-size: 15px; }
+  .status { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---- estudio: la escena ------------------------------------------------------------ */
+/* /estudio dejó de ser una página del portal: es una pantalla de operación. La
+   constelación ocupa todo el viewport (es el mismo documento que sale por OBS), los
+   controles viven en una barra fija abajo y el detalle —transcripción, DORI dice,
+   herramientas, audio, reglas— en un cajón a la derecha que se abre y se cierra. Nada de
+   esto toca las demás páginas: todo cuelga de `body.escena`, que solo pone estudio.html. */
+body.escena { overflow: hidden; }
+/* La cabecera, el hero y el pie del portal no entran en la escena. El hero está en la
+   lista aunque estudio.html ya lo anule: si alguien quita ese `{% block %}` vacío, el de
+   base.html no puede volver a empujar la pantalla hacia abajo. */
+body.escena .navbar, body.escena .hero, body.escena .footer { display: none; }
+body.escena main { padding: 0; }
+/* El banner de error de base.html: flotando arriba, sin robarle clics a la escena. */
+body.escena .alerts { position: fixed; z-index: 5; top: 14px; left: 0; right: 0; padding: 0 clamp(16px, 2.4vw, 32px); pointer-events: none; }
+body.escena .alerts .error { pointer-events: auto; }
+
+/* Una rejilla de dos filas: arriba la escena viva (avisos a la izquierda, cajón a la
+   derecha), abajo la barra a todo el ancho. Así el cajón mide exactamente "la pantalla
+   menos la barra" sin hardcodear la altura de la barra, que cambia cuando envuelve. */
+.escena-root { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "avisos cajon" "barra barra"; }
+/* El overlay, detrás de todo y a pantalla completa (`#sky` ya es fixed inset 0 adentro
+   del iframe, así que se adapta solo a cualquier proporción). */
+.escena-lienzo { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: var(--bg); display: block; }
+/* Un h1 para lectores de pantalla: la escena no tiene titular a la vista. */
+.solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ---- estudio: avisos --------------------------------------------------------------- */
+.escena-avisos { grid-area: avisos; z-index: 2; align-self: end; justify-self: start; display: grid; gap: 8px; max-width: min(60ch, 100%); padding: 0 clamp(16px, 2.4vw, 32px) 14px; pointer-events: none; }
+.aviso { margin: 0; border: 1px solid var(--line); border-radius: 20px; background: rgba(12, 12, 14, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding: 12px 18px; font-size: 14px; line-height: 21px; color: var(--text); }
+.aviso:empty { display: none; }
+.aviso-bloqueante { color: var(--danger); font-weight: 700; }
+.aviso-bloqueante:empty { display: none; margin: 0; }
+
+/* ---- estudio: barra de controles --------------------------------------------------- */
+/* Tres columnas con los costados iguales, no un flex que envuelve: Hablar y Silenciar
+   quedan clavados en el centro de la pantalla pase lo que pase alrededor — el grupo de
+   la izquierda cambia de ancho cuando Iniciar da paso a Detener, y el texto de
+   latencias crece a mitad de turno. El kill switch no se mueve de lugar nunca. */
+.scene-bar { grid-area: barra; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px 18px; padding: 12px clamp(14px, 2.2vw, 28px); border-top: 1px solid var(--line); background: rgba(12, 12, 14, 0.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); color: var(--cream); transition: opacity 0.3s; }
+.bar-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bar-center { justify-content: center; }
+.bar-right { justify-content: flex-end; }
+.scene-bar button { padding: 13px 20px; }
+.scene-bar .btn-sm { padding: 10px 14px; }
+.scene-bar button[hidden] { display: none; }
+.scene-bar button:disabled { opacity: 0.35; cursor: not-allowed; }
+.scene-bar .chip { padding: 8px 11px; font-size: 11px; }
+/* Panel y Pantalla completa viajan juntos: si la fila de la derecha no entra, bajan
+   los dos a la vez en vez de partirse. */
+.bar-acciones { display: flex; align-items: center; gap: 10px; }
+/* Los números del programa, apilados: la fila de chips arriba y las latencias debajo.
+   Las latencias son la línea más larga de la barra (el presupuesto de corte va pegado
+   al tiempo del turno), así que van en texto chico, alineadas a la derecha y con un
+   ancho propio: así no empujan a los botones ni descolocan el centro. */
+.bar-medidas { display: grid; gap: 6px; justify-items: end; }
+.bar-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+#latencias { margin: 0; max-width: 40ch; font: 400 11px/15px var(--mono); color: var(--muted); text-align: right; }
+/* El selector de tema, compacto: no hay lugar para el campo subrayado de los
+   formularios del portal. */
+.bar-field { display: flex; align-items: center; gap: 10px; }
+.bar-field span { font: 700 11px/11px var(--mono); letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); }
+.bar-field select { width: auto; min-width: 7rem; padding: 8px 26px 8px 0; }
+.theme-field select { text-transform: capitalize; }
+/* Silenciar es el kill switch (spec §4) y Hablar el otro botón que la mano busca sin
+   mirar: los dos, grandes y juntos en el centro de la barra. */
+.big-hablar, .big-silenciar { min-width: 176px; padding: 17px 26px; font-size: 17px; }
+.big-silenciar { justify-content: space-between; border-color: var(--danger); color: var(--danger); }
+.big-silenciar:not(:disabled):hover { background: var(--danger); color: var(--bg); }
+.big-silenciar kbd { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 6px 10px; }
+.big-hablar:not(:disabled):hover { background: var(--green); color: var(--bg); }
+/* Verde mientras la conversación está abierta: es el único momento en que DORI puede
+   hablar. El data-state vive en #estudio, que sí es antecesor, pero estudio.js le pone
+   además la clase — se mantiene por clase, como antes. */
+.big-hablar.conversando { border-color: var(--green); color: var(--green); }
+/* El chip de estado se lee de un vistazo: el color dice en qué anda el programa
+   (apagado/conectando/escuchando/conversando/sin_conexion/detenido). */
+#estado { color: var(--cream); }
+.escena-root[data-state="conversando"] #estado { color: var(--green); border-color: var(--green); }
+.escena-root[data-state="conectando"] #estado { color: #ffb648; border-color: #ffb648; }
+.escena-root[data-state="sin_conexion"] #estado { color: var(--danger); border-color: var(--danger); }
+.escena-root[data-state="detenido"] #estado { color: var(--muted); }
+
+/* ---- estudio: cajón lateral -------------------------------------------------------- */
+.scene-drawer { grid-area: cajon; z-index: 2; width: 420px; max-width: 100%; display: grid; align-content: start; gap: 18px; padding: 20px clamp(16px, 2.4vw, 24px); overflow-y: auto; border-left: 1px solid var(--line); background: rgba(12, 12, 14, 0.84); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+/* `display: grid` le gana al `display: none` del navegador para [hidden]. */
+.scene-drawer[hidden] { display: none; }
+.scene-drawer .panel { max-width: none; gap: 16px; padding: 24px 22px; background: rgba(21, 21, 23, 0.8); }
+.scene-drawer .panel .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.scene-drawer h3 { font-size: 26px; }
+.thumb { max-width: 100%; border-radius: var(--radius); }
+.subtitulos { min-height: 72px; margin: 0; font-size: 19px; line-height: 28px; color: var(--white); }
+.meter { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 8px 0 16px; }
+.meter span { display: block; height: 100%; width: 0; background: var(--green); transition: width 0.1s; }
+.meter-out { margin-top: -10px; }
+.meter-out span { background: var(--cream, #f1e9db); }
+/* Últimas 12 frases transcritas (spec §3): la que disparó a DORI se marca aparte, sin
+   depender solo del color. */
+.rules { list-style: none; padding: 0; margin: 0; }
+.rules li { border-top: 1px solid var(--line); padding: 12px 0; font-size: 14px; }
+#palabras.over { color: var(--danger); border-color: var(--danger); }
+select[aria-invalid="true"] { border-bottom-color: var(--danger); }
+
+/* ---- estudio: pantalla completa ---------------------------------------------------- */
+/* Sin Fullscreen API a propósito: en ese modo Chrome se come el Escape, y Escape es el
+   kill switch (regla 3 de aire). Para tapar la barra del navegador está F11. Mover el
+   mouse devuelve la barra por unos segundos (clase `peek`, la pone estudio.js). */
+body.escena-full .scene-bar { opacity: 0; pointer-events: none; }
+body.escena-full .scene-drawer { display: none; }
+/* En pantalla completa solo queda la escena: el aviso informativo se va con la barra
+   (vuelve con el mouse); el bloqueante se queda — es un error que hay que ver. */
+body.escena-full:not(.peek) #aviso { opacity: 0; }
+body.escena-full.peek .scene-bar { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 900px) {
+  /* El cajón pasa a ocupar la escena entera (misma celda que los avisos, encima de
+     ellos) y la barra se acomoda en dos filas. */
+  .escena-root { grid-template-columns: minmax(0, 1fr); grid-template-areas: "escena" "barra"; }
+  .escena-avisos { grid-area: escena; max-width: 100%; }
+  .scene-drawer { grid-area: escena; width: 100%; border-left: 0; }
+  /* Dos filas: arriba Hablar y Silenciar (lo que la mano busca), abajo el resto. */
+  .scene-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "centro centro" "izquierda derecha"; }
+  .bar-left { grid-area: izquierda; }
+  .bar-center { grid-area: centro; }
+  .bar-right { grid-area: derecha; }
+}

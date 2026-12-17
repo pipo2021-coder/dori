@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Segundo factor · DORI{% endblock %}
+{% block hero_section %}
+<section class="hero split">
+  <div class="art"><img src="/static/img/hero-noche.png" alt="" width="580" height="400"></div>
+  <div class="title">
+    <h1>Un paso<span class="indent">más</span></h1>
+    <p class="lead">Abre tu aplicación de autenticación y escribe el código de 6 dígitos. Si perdiste el teléfono, sirve un código de recuperación.</p>
+  </div>
+  <form method="post" action="/login/2fa" class="panel">
+    <div class="head"><h3>Verificar</h3><span class="chip line">2FA</span></div>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <input type="hidden" name="csrf" value="{{ auth.session['csrf_token'] }}">
+    <label class="field"><span>Código de la aplicación, o un código de recuperación</span>
+      <input name="code" autocomplete="one-time-code" inputmode="text" placeholder="123456" required autofocus></label>
+    <button class="btn-fill btn-block">Verificar</button>
+  </form>
+</section>
+{% endblock %}
+{% block alerts %}{% endblock %}

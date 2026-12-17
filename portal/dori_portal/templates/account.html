@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set active = "cuenta" %}
+{% block title %}Mi cuenta · DORI{% endblock %}
+{% block heading %}Contraseña{% endblock %}
+{% block lead %}<p class="lead">12 caracteres o más. Una frase de varias palabras es fácil de recordar y difícil de adivinar.</p>{% endblock %}
+{% block main %}
+<section class="section line">
+  <div class="two">
+    <div>
+      {% if auth.user["must_change_password"] %}<p class="notice">Tu contraseña es temporal: hay que cambiarla para continuar.</p>{% endif %}
+      <p class="small">— Segundo factor</p>
+      <p><a class="btn" href="/cuenta/2fa">Segundo factor (2FA)</a></p>
+    </div>
+    <form method="post" action="/cuenta/clave" class="panel">
+      <div class="head"><h3>Cambiar</h3><span class="chip line">Cuenta</span></div>
+      <input type="hidden" name="csrf" value="{{ auth.session['csrf_token'] }}">
+      <label class="field"><span>Contraseña actual</span><input type="password" name="current" autocomplete="current-password" required></label>
+      <label class="field"><span>Contraseña nueva (12 caracteres o más)</span><input type="password" name="new" autocomplete="new-password" required></label>
+      <label class="field"><span>Repetir la nueva</span><input type="password" name="repeat" autocomplete="new-password" required></label>
+      <button class="btn-fill btn-block">Guardar</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

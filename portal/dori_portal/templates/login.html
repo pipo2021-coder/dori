@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Ingresar · DORI{% endblock %}
+{% block hero_section %}
+<section class="hero split">
+  <div class="art"><img src="/static/img/hero-noche.png" alt="" width="580" height="400"></div>
+  <div class="title">
+    <h1>Hola,<span class="indent">soy DORI</span></h1>
+    <p class="lead">La copanelista de IA del programa, tal como aparece en pantalla. Ingresa para verla en vivo y elegir su tema.</p>
+  </div>
+  <form method="post" action="/login" class="panel">
+    <div class="head"><h3>Ingresar</h3><span class="chip line">Equipo</span></div>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field"><span>Correo</span><input type="email" name="email" autocomplete="username" placeholder="nombre@correo.com" required autofocus></label>
+    <label class="field"><span>Contraseña</span><input type="password" name="password" autocomplete="current-password" placeholder="••••••••••••" required></label>
+    <button class="btn-fill btn-block">Ingresar</button>
+  </form>
+</section>
+{% endblock %}
+{% block alerts %}{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set active = "inicio" %}
+{% block title %}DORI — inicio{% endblock %}
+{% block status %}En espera{% endblock %}
+{% block hero_section %}
+<section class="hero">
+  <div class="art"><img src="/static/img/hero-noche.png" alt="Constelación del overlay de DORI, tema Noche" width="580" height="400"></div>
+  <div class="title"><h1>Overlay<span class="indent">de DORI</span></h1></div>
+  <div class="meta">
+    <p>Copanelista de IA<br>Programa en vivo · 2026</p>
+    <p>Constelación abstracta<br>Tres temas, subtítulos palabra por palabra</p>
+    <p>Etapa 1: overlay<br>Estados falsos por teclado</p>
+    <a class="circle" href="/overlay?demo=1">Demo ↙</a>
+  </div>
+</section>
+{% endblock %}
+{% block main %}
+<section class="section line">
+  <div class="marquee"><h2>Elegir tema <span class="star">✳</span> Elegir tema <span class="star">✳</span> Elegir tema</h2></div>
+  <ul class="works">
+    <li><a class="work" href="/overlay?demo=1"><img src="/static/img/overlay-noche.png" alt="" width="580" height="900"><ul class="chips"><li class="chip">Noche</li><li class="chip">Demo</li></ul><h3>Noche</h3><span class="arrow">↗</span></a></li>
+    <li><a class="work" href="/overlay?demo=1&amp;tema=papel"><img src="/static/img/overlay-papel.png" alt="" width="580" height="900"><ul class="chips"><li class="chip">Papel</li><li class="chip">Demo</li></ul><h3>Papel</h3><span class="arrow">↗</span></a></li>
+    <li><a class="work" href="/overlay?demo=1&amp;tema=senal"><img src="/static/img/overlay-senal.png" alt="" width="580" height="900"><ul class="chips"><li class="chip">Señal</li><li class="chip">Demo</li></ul><h3>Señal</h3><span class="arrow">↗</span></a></li>
+    <li><a class="work solid" href="/overlay"><img src="/static/img/overlay-noche.png" alt="" width="580" height="900"><ul class="chips"><li class="chip line">Teclado</li><li class="chip line">Sin demo</li></ul><h3>En espera</h3><span class="arrow">↗</span></a></li>
+  </ul>
+</section>
+<section class="section line">
+  <div class="two">
+    <h3>Teclas dentro<br>del overlay</h3>
+    <ul class="keys">
+      <li><kbd>1–6</kbd> Estados</li>
+      <li><kbd>Espacio</kbd> Ciclo completo</li>
+      <li><kbd>K</kbd> Corte</li>
+      <li><kbd>T</kbd> Tema</li>
+      <li><kbd>D</kbd> Medidor</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

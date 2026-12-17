@@ -1,0 +1,146 @@
+{
+ "id": "resp_09400b0bbdd30991006aacf1e7ecf887d28c28d791c2a09a9a",
+ "object": "response",
+ "created_at": 1789719016,
+ "status": "completed",
+ "background": false,
+ "billing": {
+  "payer": "openai"
+ },
+ "completed_at": 1789719022,
+ "error": null,
+ "frequency_penalty": 0.0,
+ "incomplete_details": null,
+ "instructions": null,
+ "max_output_tokens": null,
+ "max_tool_calls": null,
+ "model": "gpt-5.5-2026-04-23",
+ "moderation": null,
+ "output": [
+  {
+   "id": "rs_09400b0bbdd30991006aacf1e8bd4087d281301aa917452657",
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABqrPHuj_L8G5ScvIaxisoNjdxoIrROWVeZ9SG9vYtDC-7-uEz9KDJPxt_akh6uhUkYphPnhwaghrl9Y0OaJTEks1NhhaZFBSvyn52qq1loX__PZTxBySPZI8I9MK0-3KyxMGBwqXuH4NgvzP4d4KIo7wECtf6ZLzoQnpg2-35qbgFuEoY2vR0Y4pHZ97BhzJyOqmB76TBbxgp4Ts7C_c8RQ8Li4x6aC-tCL64IGbO7c4bbBX6ggtohKY5BQhuSLluyzp4JW5z6cr3coPr-npLBJQGxN2esacKaAB2YhigkkcAZpiV0f1zDd1TbUAjiyAChT2TJHxw5pxo3Vlxc1COckoGq_g7SVqp-wsCyuAFG25Oy55aBLSqu6sgJxCSN9FPMs-Y5PpcCI6vDs8WLR-nLphze9M1cRfkAvYjP6FtgWqAiXHF9Iw0Sb1fEIEKLy9qKQ8gurMXQsaAWoquKqSCEALO5LPFxKFX7KFf_rbi6CN61N8LxOHrUH9vFc5d-Ik92RvcyCpVgWWVNm6arS4PXAIysguyeivu7pXIPUQpzk5mJg_8TZT0rGGHQwGoyuHQrVWbPQr-8o-sie-PQn1ZwPPTOrGfQS8goWw2onmopgnLx7oF0c6NYXr02r9nXJoNPrzwYkRij14YF9VHzdPK8Q_02yC3KZjGRkGYvDYVWNWl9gZxAcOyml1v819gjWEDIN7nX3EuAK_bivsuVYpMQ9u3DM3E2z54az8CSMk5t6vvTGr-ktIx540h6Plq3gbx4rqXIsCOYGaoEalVmp-dr3rQ1uPZQKxOsLltnYtEIg-2r25W0JnGz1P-Pb6S3XM-PpcR-9hdmQie9Hs3SjHe2i_Y9a3TiWLe0087_wogZWxlzZLFBgZm2morrCrdWd5Yy5-YJYu0kBcN7-sW-4-i86rlr2aQB9GkhCWxZDzfFbqJc77jjchYQ6_A0jB7kbXHwgL0ESgTow7nrRGPES5wTmvN4wyJZJJt-fUjSGsIfgVyHrxca9pmYXWa1E007gcnebrwVylyl9kE6t9YcOK8FBRtfusIn84pQVK_sPIYk0zeHiOlVdPXtvqOjhdn0pUncb8PG3Z3roal7toZ9cJ9ItaaBBnEdJxNJVF_Vjp8G4RCE7AcEd58PGNI72Eh_S0mki26Cs9M7ZYtx36gaTwxG_rjaP9IAABPkkcWeprgyWI7vPu8c1zh0GxJDo9jHxwssV-FpLfE4sUCtHyQI075j4LU-1EngjQ9tWe4LJZbI_mMi7csxScKYzYPHFM2gKpm_hdq48HwCTMvzQ3ZB-mNITHdlCkFvh4wYJVBmPBWbbD31ZmFPR-Ig0JvC1uyKzZc4tqarUaP_hP9UvqByMR-4ne4T3g==",
+   "summary": []
+  },
+  {
+   "id": "ws_09400b0bbdd30991006aacf1e9368487d28f5f0223b81c2d92",
+   "type": "web_search_call",
+   "status": "completed",
+   "action": {
+    "type": "search",
+    "queries": [
+     "Bolivia hoy 18 septiembre 2026 noticias",
+     "site:eldeber.com.bo Bolivia hoy 18 septiembre 2026",
+     "site:la-razon.com Bolivia 18 septiembre 2026"
+    ],
+    "query": "Bolivia hoy 18 septiembre 2026 noticias"
+   }
+  },
+  {
+   "id": "rs_09400b0bbdd30991006aacf1ebeb7887d29c93a9030f951cbf",
+   "type": "reasoning",
+   "content": [],
+   "encrypted_content": "gAAAAABqrPHu8358A27ccgLevBC1F1tmwef1_l-9KsmXdDbVLQ8k1Iptw5IVSo8JxjRGxPA2bb0V_twuNQo0eOKx93_lwPOph2YL9m_vecFASA6jELOFDJA0pfQlo2Z9WcCvEM5h5cBCJKAdgcWiAKD2MU-6N_b38Qv3SGg1BINKrFzlw1YF7WPN1P_d60qFrm850mQImTJeECjTzDTvCy46c8svQSkr1EJLWA7lFNM9mygtqg_uKy3r6k9qk9kbsZxfeDnxCCE1Gfpd7k4j21geQEkxrLHU37IyU2rsgRzkpDlS6Gkv1wM5IXyIBDh9IlxRSZREf886rkTT2-TEnrBf6RHhw2k3YossfOYd_uROpZ4ywsl3EXmQYJ_7KZMyF8Cs64kbOLSMJiSWjQsoR7ilkrhxYq0E5caZ6DSeu-DmO8SakG7UPO70DlaByJMtv2F8RXheSN2sO9UUO-__Iwkru8qwkwRJ4iNEP41vGCHPD085Mv3TItqRCH86BF8YBTkzwQdEpNMkFZVoqNjp6cP1gC8qZjEC4RnYiPd81vxI69JXEy_xOKeRUUCdpUxpdlz5sy95mnFyR2bRgQTjVJit_1MUJXVEIhUKFekU_IWA4027pdDT0OJmlYFVFx3fo0TJ-8DlsWMQdvICDIfRx0FqmGHZIq6W9XbiVTLW9smEk7v5wq7xQU0_lT5UxxJGf0SMpArK2yKVOmUFqElNNjYT0CjYdUmCBK7TjbQapZKO-jio5wYPFP_7LnU8umqgyPoHd3ogm9rv5_W6dp4reLzDWIdSg7tBtAQFDIGjcXn-6Qr0DKj5qJ7mltEY7mgE575T5bRAJbCtw8gByifPngJFr8ZhUxal79Latz5OH83s5JGaXFyD54vy5TyuicLPZVZHHeviCh-Yy7h9AiTc5C4XXV9-OvgxFyDywHRAEj1eSkGLOK88kl69kio0HKatQS35SD1UaaFp1zf_gw8Zs1qrmliNvkpA_MdKXA70icQLvmxokVuyK7fNOXvU30SRr6PLb7eU2RJVpoQ9Tmb7IFCA32mFJfWPqcz6jxPz6JnBwhG1aSTr7eUIZXUSTrMrQgUtG8KJSZPj55PhUGNTrTLIU9tBnbIY0g3-tAaNpk3eJthGWEG1TD_9ZRq90z8fqw0QqfhcJZQFnBbPvR4emK1jFb62pRQRMzdMVBuOLbaVx9oYZeeWYRLPHntRTBHkmYd_Lqb7kJkkXjDDKErLx2FoVVvljV3rFndyPLMg3YZ8DndqJwyrOtr6P3LyH47D5gMG3I9Tv6c3jxh28Nh2YlvNEKCO14IA0oHN22G-hr1S7BYlMx8kWfX2sfHjjQHWlcIDcw_B88svBprcATUthdh-j7v5ZpiGHWsq4EWpbgKZNz7EkJSZmRctqxZK0bEKnzfXD7U3sRfCSUfE9bUa3MvEDDgVImRxkC2J83D3UbQ4beK98985UeKw4aaRZNqbqiDOlEbSBobhqoWVxCio1TQ3cxZPlRv4q4ZSlSV22xA4qNO8IxKvZJMaWz_B17ehAjyZ7AwhDO09CaQRI90pjSUEMQQ8AE9IAG1fcnq2zfXMi7Iqwxj12Ejh8QuEcSrI0LjnptZH_oN05-9XJIbXhw-m9xv0jmeJWspE19aPJeyeyLj3-Zi8aw4hR9S1QB253tQfw5njzpD3v2_ov7cgWcYVOy1cBI5Purv6eucL9vJ-ekWEYAtMEtkCwYjU1HILPGDcjTEiQdsbl_-mAJ6CB3tTamMNKpnYuDlV3L50pi-_jxO5i5_UpFQxLKiKeilscSHvvFjPwxZ5TS6A_8hd0Dv_RRc_T6oPSQb3I_W_qA9vKIQYFcnJvr8v8w-_E9gtZwfcGt2fbcuvh-3w9kf84K663JqxA97mLic0R73tSSEY41Bw3QdVyJZ68yTKKH8VX9ekbfUkK4cG6tdCKKCAPOvuHMUAXl74tQ==",
+   "summary": []
+  },
+  {
+   "id": "msg_09400b0bbdd30991006aacf1eccb3887d2b7b86a5205aa151d",
+   "type": "message",
+   "status": "completed",
+   "content": [
+    {
+     "type": "output_text",
+     "annotations": [
+      {
+       "type": "url_citation",
+       "end_index": 456,
+       "start_index": 286,
+       "title": "Paz extiende el estado de excepción por otros 90 días en Bolivia para evitar nuevas protestas",
+       "url": "https://elpais.com/america/2026-09-17/paz-extiende-el-estado-de-excepcion-por-otros-90-dias-en-bolivia-para-evitar-nuevas-protestas.html?utm_source=openai"
+      }
+     ],
+     "logprobs": [],
+     "text": "Hoy, **18 de septiembre de 2026**, en Bolivia: **El País** reportó que Rodrigo Paz extendió 90 días el estado de excepción. **La Razón** informó que Diputados aprobó un crédito del FMI y el Senado avaló préstamo del BID. **Notibol/Urgente.bo** consignó rechazo de Fencomin a la medida. ([elpais.com](https://elpais.com/america/2026-09-17/paz-extiende-el-estado-de-excepcion-por-otros-90-dias-en-bolivia-para-evitar-nuevas-protestas.html?utm_source=openai))"
+    }
+   ],
+   "phase": "final_answer",
+   "role": "assistant"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "presence_penalty": 0.0,
+ "previous_response_id": null,
+ "prompt_cache_key": null,
+ "prompt_cache_retention": "24h",
+ "reasoning": {
+  "context": "current_turn",
+  "effort": "medium",
+  "mode": "standard",
+  "summary": null
+ },
+ "safety_identifier": null,
+ "service_tier": "default",
+ "store": true,
+ "temperature": 1.0,
+ "text": {
+  "format": {
+   "type": "text"
+  },
+  "verbosity": "medium"
+ },
+ "tool_choice": "auto",
+ "tool_usage": {
+  "image_gen": {
+   "input_tokens": 0,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "output_tokens": 0,
+   "output_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 0
+   },
+   "total_tokens": 0
+  },
+  "web_search": {
+   "num_requests": 1
+  }
+ },
+ "tools": [
+  {
+   "type": "web_search",
+   "return_token_budget": "default",
+   "search_content_types": [
+    "text"
+   ],
+   "search_context_size": "medium",
+   "user_location": {
+    "type": "approximate",
+    "city": null,
+    "country": "US",
+    "region": null,
+    "timezone": null
+   }
+  }
+ ],
+ "top_logprobs": 0,
+ "top_p": 0.98,
+ "truncation": "disabled",
+ "usage": {
+  "input_tokens": 10689,
+  "input_tokens_details": {
+   "cache_write_tokens": 0,
+   "cached_tokens": 0
+  },
+  "output_tokens": 347,
+  "output_tokens_details": {
+   "reasoning_tokens": 236
+  },
+  "total_tokens": 11036
+ },
+ "user": null,
+ "metadata": {}
+}

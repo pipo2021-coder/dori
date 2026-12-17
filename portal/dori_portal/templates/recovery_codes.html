@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set active = "cuenta" %}
+{% block title %}Códigos de recuperación · DORI{% endblock %}
+{% block heading %}Códigos de<span class="indent">recuperación</span>{% endblock %}
+{% block main %}
+<section class="section line">
+  <div class="narrow">
+    <p class="notice">Guárdalos ahora en un lugar seguro: <strong>no se vuelven a mostrar</strong>. Cada uno sirve una sola vez si pierdes el teléfono.</p>
+    <ul class="codes">{% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}</ul>
+    <p><a class="btn btn-fill" href="/">Continuar</a></p>
+  </div>
+</section>
+{% endblock %}

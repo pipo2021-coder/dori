@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set active = "registro" %}
+{% block title %}Registro · DORI{% endblock %}
+{% block heading %}Registro{% endblock %}
+{% block lead %}<p class="lead">Ingresos, cambios de usuarios y acciones de administración. Lo más reciente primero.</p>{% endblock %}
+{% block main %}
+<section class="section line">
+  <div class="card table-card">
+  <table>
+    <thead><tr><th>Cuándo</th><th>Acción</th><th>Quién</th><th>Sobre quién</th><th>IP</th><th>Detalle</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+    <tr><td>{{ row["at"] | epoch }}</td><td><span class="chip line">{{ row["action"] }}</span></td><td>{{ row["actor_email"] }}</td><td>{{ row["target_email"] }}</td><td>{{ row["ip"] }}</td><td>{{ row["detail"] }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="pager">
+    {% if page > 1 %}<a class="btn btn-sm" href="/admin/registro?pagina={{ page - 1 }}">← Más recientes</a>{% endif %}
+    Página {{ page }} de {{ pages }}
+    {% if page < pages %}<a class="btn btn-sm" href="/admin/registro?pagina={{ page + 1 }}">Más antiguos →</a>{% endif %}
+  </p>
+</section>
+{% endblock %}

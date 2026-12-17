@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}DORI{% endblock %}</title>
+<link rel="stylesheet" href="/static/portal.css">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<header class="navbar">
+  <a class="brand" href="/"><img src="/static/img/dori-marca.svg" alt="" width="40" height="40"><span><b>DORI</b><small>Copanelista de IA</small></span></a>
+  <span class="status label">{% block status %}Portal privado{% endblock %}</span>
+  {% if auth %}
+  <nav>
+    <a href="/"{% if active == "inicio" %} class="active"{% endif %}>Inicio</a>
+    <a href="/cuenta/clave"{% if active == "cuenta" %} class="active"{% endif %}>Mi cuenta</a>
+    {% if auth.user["role"] == "admin" %}<a href="/estudio"{% if active == "estudio" %} class="active"{% endif %}>Estudio</a><a href="/admin"{% if active == "usuarios" %} class="active"{% endif %}>Usuarios</a><a href="/admin/registro"{% if active == "registro" %} class="active"{% endif %}>Registro</a>{% endif %}
+  </nav>
+  <form method="post" action="/logout">
+    <input type="hidden" name="csrf" value="{{ auth.session['csrf_token'] }}">
+    <span class="who">{{ auth.user["email"] }}</span>
+    <button>Salir</button>
+  </form>
+  {% endif %}
+</header>
+{% block hero_section %}
+<section class="hero head">
+  <h1>{% block heading %}DORI{% endblock %}</h1>
+  {% block lead %}{% endblock %}
+</section>
+{% endblock %}
+<main>
+{% block alerts %}<div class="alerts">{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}</div>{% endblock %}
+{% block main %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="cta">
+    <p class="small">— ¿Lista para salir al aire?</p>
+    <a class="btn" href="/overlay?demo=1">/overlay</a>
+  </div>
+  <span class="display">DORI</span>
+  <div class="bottom">
+    <span>Copanelista de IA en vivo</span>
+    <span>© 2026 DORI — acceso solo para el equipo</span>
+    <a href="#top">Subir ↑</a>
+  </div>
+</footer>
+</body>
+</html>

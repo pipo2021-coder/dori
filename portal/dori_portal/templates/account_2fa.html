@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% set active = "cuenta" %}
+{% block title %}Segundo factor · DORI{% endblock %}
+{% block heading %}Segundo<span class="indent">factor</span>{% endblock %}
+{% block lead %}<p class="lead">{% if enabled %}Tu cuenta pide un código de la aplicación en cada ingreso.{% else %}Tres pasos y tu cuenta queda protegida con un código que cambia cada 30 segundos.{% endif %}</p>{% endblock %}
+{% block main %}
+<section class="section line">
+{% if enabled %}
+  <div class="two">
+    <p class="notice">Activado. Códigos de recuperación sin usar: {{ remaining }}.</p>
+    <form method="post" action="/cuenta/2fa/codigos" class="panel">
+      <div class="head"><h3>Códigos nuevos</h3><span class="chip line">2FA</span></div>
+      <input type="hidden" name="csrf" value="{{ auth.session['csrf_token'] }}">
+      <label class="field"><span>Para generar códigos de recuperación nuevos, escribe un código de la aplicación</span>
+        <input name="code" autocomplete="one-time-code" inputmode="numeric" placeholder="123456" required></label>
+      <button class="btn-fill btn-block">Generar códigos nuevos</button>
+    </form>
+  </div>
+{% else %}
+  {% if auth.user["role"] == "admin" %}<p class="notice">Los administradores necesitan 2FA para continuar.</p>{% endif %}
+  <div class="two">
+    <ol class="steps">
+      <li><span>Abre una aplicación de autenticación (Google Authenticator, Authy, 1Password…).</span></li>
+      <li><span>Escanea este código, o carga la clave a mano: <code>{{ secret }}</code></span></li>
+      <li><span>Escribe el código de 6 dígitos que muestra la aplicación y pulsa Activar.</span></li>
+    </ol>
+    <div>
+      <div class="qr">{{ qr | safe }}</div>
+      <form method="post" action="/cuenta/2fa" class="panel">
+        <div class="head"><h3>Activar</h3><span class="chip line">2FA</span></div>
+        <input type="hidden" name="csrf" value="{{ auth.session['csrf_token'] }}">
+        <label class="field"><span>Código de 6 dígitos que muestra la aplicación</span>
+          <input name="code" autocomplete="one-time-code" inputmode="numeric" placeholder="123456" required autofocus></label>
+        <button class="btn-fill btn-block">Activar</button>
+      </form>
+    </div>
+  </div>
+{% endif %}
+</section>
+{% endblock %}

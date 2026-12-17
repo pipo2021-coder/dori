@@ -1,0 +1,20 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+# El repo vive en un disco exFAT, que marca todos los archivos como ejecutables;
+# git los guarda como 100644. EXE002 acá es ruido del sistema de archivos.
+extend-ignore = ["EXE002"]
+
+[tool.pytest.ini_options]
+testpaths = ["portal/tests"]
+pythonpath = ["portal"]
+# Un aviso es un error: nada de suites "verdes con advertencias". Las dos excepciones
+# son avisos de terceros que salen al importar el cliente de pruebas de Starlette
+# (starlette 1.6 con httpx 0.28 y anyio 4.15); no hay nada que corregir de este lado.
+filterwarnings = [
+  "error",
+  "ignore:Using `httpx` with `starlette.testclient` is deprecated:",
+  "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning",
+]
